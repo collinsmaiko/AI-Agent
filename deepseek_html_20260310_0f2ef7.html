@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billion-Dollar Roadmap · Professional Edition</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+Pro:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fa;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Clean, professional controls */
+        .controls {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 1000;
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .btn-primary {
+            background: #1e2b3c;
+            color: white;
+            border: 1px solid #2a3a4e;
+        }
+
+        .btn-primary:hover {
+            background: #2a3a4e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0,40,80,0.15);
+        }
+
+        .btn-outline {
+            background: white;
+            color: #1e2b3c;
+            border: 1px solid #d0d9e8;
+        }
+
+        .btn-outline:hover {
+            background: #f8faff;
+            border-color: #1e2b3c;
+        }
+
+        /* Main content - clean white background with excellent contrast */
+        #roadmap-content {
+            max-width: 1200px;
+            width: 100%;
+            margin: 100px auto 50px;
+            background: white;
+            padding: 70px 80px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,20,40,0.08), 0 8px 16px rgba(0,0,0,0.02);
+            border: 1px solid #eaeef5;
+            font-family: 'Inter', sans-serif;
+            color: #1a2634;
+        }
+
+        /* Typography - high contrast, comfortable reading */
+        h1 {
+            font-family: 'Source Serif Pro', 'Inter', serif;
+            font-size: 3.8rem;
+            font-weight: 700;
+            color: #0a1927;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-family: 'Source Serif Pro', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #1e3a5f;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 2rem 0 1rem;
+        }
+
+        h4 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #34495e;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .main-title {
+            font-size: 4.2rem;
+            font-weight: 800;
+            color: #0b1f33;
+            line-height: 1.1;
+            border-bottom: 3px solid #3a6ea5;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .subtitle {
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: #4a5b6e;
+            margin-bottom: 40px;
+            font-style: normal;
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: #edf2f9;
+            color: #1e3a5f;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 20px 0 30px;
+            border: 1px solid #cbd6e6;
+        }
+
+        .quote {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: #2c3e50;
+            background: #f8fafd;
+            border-left: 5px solid #3a6ea5;
+            padding: 30px 40px;
+            margin: 40px 0;
+            border-radius: 0 16px 16px 0;
+            font-weight: 400;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        .phase-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #0b1f33;
+            margin-top: 70px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 20px;
+            border-left: 6px solid #3a6ea5;
+        }
+
+        .phase-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+            margin: 20px 0 40px;
+            padding: 20px 0;
+            border-bottom: 2px solid #e6ecf3;
+        }
+
+        .phase-dates {
+            background: #edf2f9;
+            color: #1e3a5f;
+            font-weight: 600;
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+        }
+
+        .phase-goal {
+            color: #2c3e50;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .phase-goal i {
+            color: #3a6ea5;
+            margin-right: 8px;
+        }
+
+        /* Lesson cards - clean, accessible */
+        .lesson-card {
+            background: #f8fafd;
+            border: 1px solid #e2e9f2;
+            border-radius: 16px;
+            padding: 30px;
+            margin: 30px 0;
+            transition: all 0.2s;
+        }
+
+        .lesson-card:hover {
+            background: #ffffff;
+            border-color: #3a6ea5;
+            box-shadow: 0 8px 20px rgba(58,110,165,0.08);
+        }
+
+        .lesson-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #1e3a5f;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lesson-title i {
+            color: #3a6ea5;
+            font-size: 1.8rem;
+        }
+
+        .lesson-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #2c3e50;
+        }
+
+        .lesson-text strong {
+            color: #1e3a5f;
+            font-weight: 600;
+        }
+
+        /* Project cards */
+        .project-card {
+            background: white;
+            border: 1px solid #dae3ed;
+            border-radius: 16px;
+            padding: 35px;
+            margin: 30px 0 50px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            border-left: 5px solid #3a6ea5;
+        }
+
+        .project-title {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #1e3a5f;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .project-title i {
+            color: #3a6ea5;
+            font-size: 2rem;
+        }
+
+        .project-description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #2c3e50;
+        }
+
+        /* Code block - high contrast */
+        .code-block {
+            background: #1a2634;
+            border-radius: 16px;
+            padding: 30px;
+            margin: 40px 0;
+            border: 1px solid #2c3e50;
+            overflow-x: auto;
+        }
+
+        pre {
+            color: #e2e9f2;
+            font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .gold-text {
+            color: #1e3a5f;
+            font-weight: 600;
+            background: #edf2f9;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        code {
+            background: #edf2f9;
+            color: #1e3a5f;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-family: 'SF Mono', monospace;
+            font-size: 0.95rem;
+            border: 1px solid #d0d9e8;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 40px 0 20px;
+            border-top: 2px solid #e6ecf3;
+            color: #4a5b6e;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* Print styles for PDF */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .controls {
+                display: none;
+            }
+            #roadmap-content {
+                box-shadow: none;
+                border: none;
+                padding: 40px;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #roadmap-content {
+                padding: 40px 25px;
+            }
+            .main-title {
+                font-size: 2.8rem;
+            }
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <button class="btn btn-outline" onclick="window.location.reload()">
+            <i class="fas fa-eye"></i> Preview
+        </button>
+        <button class="btn btn-primary" id="downloadPDF">
+            <i class="fas fa-file-pdf"></i> Download PDF
+        </button>
+    </div>
+
+    <div id="roadmap-content">
+        <h1 class="main-title">The Billion-Dollar Roadmap</h1>
+        <h2 class="subtitle">Your 365-Day Tactical Contract to Production-Grade Mastery</h2>
+        
+        <div class="date-badge">
+            <i class="far fa-calendar-alt" style="margin-right: 10px;"></i>
+            Start Date: March 11, 2026
+        </div>
+        
+        <div class="quote">
+            <i class="fas fa-quote-left" style="color: #3a6ea5; margin-right: 16px; opacity: 0.6;"></i>
+            To save your life, we are not just skimming. This is a gate-based system. You do not pass until the project is finished and functional.
+        </div>
+
+        <!-- PHASE 1 -->
+        <h1 class="phase-title">Phase 1: The Foundation</h1>
+        <div class="phase-meta">
+            <span class="phase-dates"><i class="far fa-calendar-alt" style="margin-right: 8px;"></i>March 11 – May 10</span>
+            <span class="phase-goal"><i class="fas fa-bullseye"></i> Master the "Nervous System" (Python & APIs)</span>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-title"><i class="fas fa-cubes"></i> Weeks 1-2: Advanced Data Structures</div>
+            <div class="lesson-text"><strong>The Lesson:</strong> Deep nesting. You must be able to pull a specific value out of a list that is inside a dictionary that is inside another dictionary. This is how LLMs send you data.</div>
+        </div>
+        <div class="project-card">
+            <div class="project-title"><i class="fas fa-database"></i> The "Identity Vault"</div>
+            <div class="project-description">Create a JSON-based database for your digital agency. It should store client names, their website status, and a list of "tasks" for each client.</div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-title"><i class="fas fa-shield-alt"></i> Weeks 3-4: Resilient Functions</div>
+            <div class="lesson-text"><strong>The Lesson:</strong> Giving an agent "tools." You will write functions that don't just "do things" but "report back." You will learn try/except so if a tool fails, your agent doesn't crash; it "thinks" of a fix.</div>
+        </div>
+        <div class="project-card">
+            <div class="project-title"><i class="fas fa-toolbox"></i> The "Toolbox Manager"</div>
+            <div class="project-description">Build three functions: get_weather(), calculate_profit(), and search_file(). Write a master function that handles errors if the search fails.</div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-title"><i class="fas fa-redo-alt"></i> Weeks 5-8: State & Loops</div>
+            <div class="lesson-text"><strong>The Lesson:</strong> Managing a "Task List." Use while loops to keep an agent running until a goal is met.</div>
+        </div>
+        <div class="project-card">
+            <div class="project-title"><i class="fas fa-tasks"></i> The "Agency Scheduler"</div>
+            <div class="project-description">An autonomous loop that checks your "Identity Vault" for unfinished tasks and prints a report of what needs to be done next.</div>
+        </div>
+
+        <!-- PHASE 2 -->
+        <h1 class="phase-title">Phase 2: The Logic Brain</h1>
+        <div class="phase-meta">
+            <span class="phase-dates"><i class="far fa-calendar-alt"></i> May 11 – August 10</span>
+            <span class="phase-goal"><i class="fas fa-bullseye"></i> Prompt Engineering & LLM Integration</span>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-title"><i class="fas fa-cloud"></i> Weeks 1-4: The API Gateway</div>
+            <div class="lesson-text"><strong>The Lesson:</strong> Connecting your Python code to the Gemini 1.5 Pro or GPT-4o API.</div>
+        </div>
+        <div class="project-card">
+            <div class="project-title"><i class="fas fa-reply-all"></i> The "Smart Replier"</div>
+            <div class="project-description">A script that takes an incoming email, sends it to the AI, and uses your "Identity Vault" to draft a response that sounds like you.</div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-title"><i class="fas fa-brain"></i> Weeks 5-8: Structured Reasoning (Pydantic)</div>
+            <div class="lesson-text"><strong>The Lesson:</strong> Forcing the AI to speak in code, not sentences. No more "Here is your answer." It must return { "status": "success", "data": "..." }.</div>
+        </div>
+        <div class="project-card">
+            <div class="project-title"><i class="fas fa-drafting-compass"></i> The "Content Architect"</div>
+            <div class="project-description">An agent that takes a messy client request and turns it into a structured "Project Plan" JSON object.</div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-title"><i class="fas fa-sync-alt"></i> Weeks 9-12: The ReAct Loop</div>
+            <div class="lesson-text"><strong>The Lesson:</strong> The core of Agency. Reason + Act. The agent thinks, picks a tool from your Phase 1 Toolbox, sees the result, and repeats.</div>
+        </div>
+        <div class="project-card">
+            <div class="project-title"><i class="fas fa-search"></i> The "Autonomous Researcher"</div>
+            <div class="project-description">Give the agent a topic. It must search (tool), read (tool), and decide if it's done or needs to search more.</div>
+        </div>
+
+        <!-- PHASE 3 -->
+        <h1 class="phase-title">Phase 3: The Memory & Swarms</h1>
+        <div class="phase-meta">
+            <span class="phase-dates"><i class="far fa-calendar-alt"></i> August 11 – November 10</span>
+            <span class="phase-goal"><i class="fas fa-bullseye"></i> Multi-Agent Systems (Vertical Scaling)</span>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-title"><i class="fas fa-vector-square"></i> Weeks 1-6: Vector Memory (RAG)</div>
+            <div class="lesson-text"><strong>The Lesson:</strong> Long-term memory. Use ChromaDB to store every chat you've ever had so the agent can "remember" your preferences from months ago.</div>
+        </div>
+        <div class="project-card">
+            <div class="project-title"><i class="fas fa-memory"></i> The "Agency Memory Bank"</div>
+            <div class="project-description">A system where you can ask, "What did we tell the client about their logo last March?" and the agent finds the exact answer in milliseconds.</div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-title"><i class="fas fa-users-cog"></i> Weeks 7-12: Multi-Agent Orchestration (LangGraph/CrewAI)</div>
+            <div class="lesson-text"><strong>The Lesson:</strong> Building a team. One agent is the "Manager," one is the "Coder," one is the "Reviewer."</div>
+        </div>
+        <div class="project-card">
+            <div class="project-title"><i class="fas fa-code-branch"></i> The "Auto-Developer Swarm"</div>
+            <div class="project-description">You give a prompt like "Build a Tailwind landing page for a coffee shop." The agents talk to each other, write the code, fix the bugs, and give you the final .html file.</div>
+        </div>
+
+        <!-- PHASE 4 -->
+        <h1 class="phase-title">Phase 4: The Guru Deployment</h1>
+        <div class="phase-meta">
+            <span class="phase-dates"><i class="far fa-calendar-alt"></i> November 11 – March 10, 2027</span>
+            <span class="phase-goal"><i class="fas fa-bullseye"></i> Production & The Billion-Dollar Pivot</span>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-title"><i class="fas fa-cloud-upload-alt"></i> Weeks 1-8: Deployment & Scaling</div>
+            <div class="lesson-text"><strong>The Lesson:</strong> Moving from your laptop to the Cloud. Learn FastAPI and Docker.</div>
+        </div>
+        <div class="project-card">
+            <div class="project-title"><i class="fas fa-store"></i> The "SaaS Hub"</div>
+            <div class="project-description">Turn your agent swarm into a website where other people can pay you to use your agents.</div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-title"><i class="fas fa-microchip"></i> Weeks 9-16: Advanced Optimization (Fine-Tuning & MCP)</div>
+            <div class="lesson-text"><strong>The Lesson:</strong> Using the Model Context Protocol to connect your agents to real-world software (Google Drive, Slack, GitHub).</div>
+        </div>
+        <div class="project-card">
+            <div class="project-title"><i class="fas fa-crown"></i> The "Autonomous CEO"</div>
+            <div class="project-description">An agent swarm that monitors your agency's emails, handles the billing, and manages the project timelines without you touching a keyboard.</div>
+        </div>
+
+        <!-- FINAL LESSON -->
+        <h2 style="margin-top: 80px;">Your First "Life-Saver" Lesson</h2>
+        <h3 style="color: #1e3a5f; font-weight: 500;">We start tomorrow, March 11</h3>
+
+        <div class="lesson-card" style="margin-top: 40px;">
+            <div class="lesson-title"><i class="fas fa-key"></i> Lesson 1: Deep Dictionary Navigation</div>
+            <div class="lesson-text">Since you know basics, try this. Imagine a client sends you this data:</div>
+        </div>
+
+        <div class="code-block">
+            <pre>client_data = { 
+    "agency_id": 101, 
+    "projects": [ 
+        {"name": "LedgerMind", "status": "active", "tasks": ["fix sidebar", "add login"]}, 
+        {"name": "Portfolio", "status": "pending", "tasks": ["update css"]} 
+    ] 
+}</pre>
+        </div>
+
+        <div class="project-card">
+            <div class="project-title"><i class="fas fa-pencil-ruler"></i> Your Task</div>
+            <div class="project-description">
+                Write a <strong>one-line Python command</strong> to extract the word <code>"fix sidebar"</code> from that dictionary.
+            </div>
+        </div>
+
+        <div class="quote">
+            <i class="fas fa-lightbulb" style="color: #3a6ea5; margin-right: 16px;"></i>
+            If you can do that, you've passed Step 1. If you can't, tell me and I will explain exactly how to "index" into nested data.
+        </div>
+
+        <div class="footer">
+            This document is a binding tactical contract between you and your future self. Execute daily.
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('downloadPDF').addEventListener('click', function() {
+            const element = document.getElementById('roadmap-content');
+            const btn = this;
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating PDF...';
+            btn.disabled = true;
+            
+            const opt = {
+                margin:        [0.7, 0.7, 0.7, 0.7],
+                filename:      'Billion_Dollar_Roadmap.pdf',
+                image:         { type: 'jpeg', quality: 1 },
+                html2canvas:  { 
+                    scale: 2,
+                    backgroundColor: '#ffffff',
+                    letterRendering: true
+                },
+                jsPDF:        { 
+                    unit: 'in', 
+                    format: 'a4', 
+                    orientation: 'portrait'
+                }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                btn.innerHTML = '<i class="fas fa-check"></i> PDF Ready';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
